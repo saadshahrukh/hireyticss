@@ -62,11 +62,11 @@ export function buildMetadata({
     robots: noIndex
       ? {
           index: false,
-          follow: false,
+          follow: true,
           nocache: true,
           googleBot: {
             index: false,
-            follow: false,
+            follow: true,
           },
         }
       : {

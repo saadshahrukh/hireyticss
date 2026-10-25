@@ -9,6 +9,35 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/login",
+        destination: "https://app.hireytics.com/auth",
+        permanent: true,
+      },
+      {
+        source: "/signup",
+        destination: "https://app.hireytics.com/auth",
+        permanent: true,
+      },
+      {
+        source: "/sign-in",
+        destination: "https://app.hireytics.com/auth",
+        permanent: true,
+      },
+      {
+        source: "/sign-up",
+        destination: "https://app.hireytics.com/auth",
+        permanent: true,
+      },
+      {
+        source: "/auth",
+        destination: "https://app.hireytics.com/auth",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

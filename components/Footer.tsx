@@ -4,33 +4,35 @@ import {
   FaLinkedinIn, 
   FaXTwitter, 
   FaFacebookF, 
-  FaGlobe 
+  FaGlobe,
+  FaProductHunt 
 } from "react-icons/fa6";
 import { Mail, Headphones } from "lucide-react";
 
 const footerLinks = {
   Product: [
-    { label: "All Platform Features", href: "/features" },
-    { label: "AI Recruiting Software", href: "/features/ai-recruiting" },
+    { label: "Recall AI Memory", href: "/recall" },
+    { label: "Start Free Trial", href: "/free-trial" },
+    { label: "AI Employee Onboarding", href: "/onboarding" },
     { label: "Candidate Screening", href: "/features/candidate-screening" },
     { label: "AI Voice Interviews", href: "/features/automated-interviews" },
+    { label: "AI Recruiting Software", href: "/features/ai-recruiting" },
     { label: "Applicant Tracking (ATS)", href: "/features/applicant-tracking" },
-    { label: "Recall AI HR Chatbot & Memory", href: "/recall" },
     { label: "Pricing & Plans", href: "/pricing" },
   ],
   Solutions: [
-    { label: "Solutions Overview", href: "/solutions" },
     { label: "Mid-Market HR Platform", href: "/solutions/mid-market" },
     { label: "Tech Companies & Scaleups", href: "/solutions/tech-companies" },
+    { label: "All-in-One vs Point Solutions", href: "/compare/all-in-one-vs-point-solutions" },
     { label: "Small Business & Startups", href: "/solutions/small-business" },
     { label: "Recruiting & Talent Teams", href: "/solutions/recruiting-teams" },
-    { label: "All-in-One vs Point Solutions", href: "/compare/all-in-one-vs-point-solutions" },
-    { label: "Free 14-Day Trial", href: "/free-trial" },
+    { label: "Solutions Overview", href: "/solutions" },
   ],
-  Resources: [
+  "Platform & Access": [
+    { label: "Candidate & Team Login", href: "https://app.hireytics.com/auth" },
+    { label: "Start 14-Day Free Trial", href: "/free-trial" },
+    { label: "AI Onboarding Engine", href: "/onboarding" },
     { label: "Recruiting Blog & Guides", href: "/blog" },
-    { label: "All-in-One vs Point Solutions", href: "/compare/all-in-one-vs-point-solutions" },
-    { label: "Client Onboarding", href: "/onboarding" },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
   ],
@@ -42,6 +44,12 @@ const socialLinks = [
     href: "https://www.linkedin.com/company/hireytics",
     icon: <FaLinkedinIn className="h-4 w-4" />,
     hover: "hover:bg-[#0077B5] hover:text-white hover:border-[#0077B5]",
+  },
+  {
+    name: "Product Hunt",
+    href: "https://www.producthunt.com/products/hireytics",
+    icon: <FaProductHunt className="h-4 w-4" />,
+    hover: "hover:bg-[#DA552F] hover:text-white hover:border-[#DA552F]",
   },
   {
     name: "X (Twitter)",

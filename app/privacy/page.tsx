@@ -9,6 +9,7 @@ export const metadata = buildMetadata({
   description:
     "Learn how Hireytics collects, protects, uses, and processes candidate, recruiter, and enterprise hiring information.",
   path: "/privacy",
+  noIndex: true,
 });
 
 const sections = [

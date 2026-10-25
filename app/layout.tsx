@@ -46,14 +46,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=20261011_3", sizes: "any" },
-      { url: "/favicon-32x32.png?v=20261011_3", type: "image/png", sizes: "32x32" },
-      { url: "/favicon-16x16.png?v=20261011_3", type: "image/png", sizes: "16x16" },
-      { url: "/logo-icon.png?v=20261011_3", type: "image/png" },
+      { url: "/favicon.ico?v=20261025", sizes: "any" },
+      { url: "/favicon-32x32.png?v=20261025", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png?v=20261025", type: "image/png", sizes: "16x16" },
+      { url: "/favicon.png?v=20261025", type: "image/png" },
     ],
-    shortcut: ["/favicon.ico?v=20261011_3"],
+    shortcut: ["/favicon.ico?v=20261025"],
     apple: [
-      { url: "/apple-touch-icon.png?v=20261011_3", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=20261025", sizes: "180x180", type: "image/png" },
     ],
   },
   openGraph: {
@@ -91,10 +91,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <head>
-        <link rel="icon" href="/favicon.ico?v=20261011_3" sizes="any" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261011_3" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261011_3" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261011_3" />
+        <link rel="icon" href="/favicon.ico?v=20261025" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261025" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261025" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261025" />
         <JsonLd data={generateGlobalKnowledgeGraphSchema()} />
       </head>
       <body className="min-h-full flex flex-col bg-[var(--background)] text-black">

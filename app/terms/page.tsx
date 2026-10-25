@@ -9,6 +9,7 @@ export const metadata = buildMetadata({
   description:
     "Review the terms governing access to and use of Hireytics recruitment software, voice interview AI, and Recall workspace tools.",
   path: "/terms",
+  noIndex: true,
 });
 
 const termsSections = [

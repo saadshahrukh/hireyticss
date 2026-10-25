@@ -170,6 +170,55 @@ export function generateGlobalKnowledgeGraphSchema() {
           "Mid-Market Affordable Pricing in USD and GBP",
         ],
       },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": `${SITE_URL}/#sitelink-recall`,
+        name: "Recall AI Memory",
+        description: "Institutional candidate memory and AI recruiting chatbot engine.",
+        url: `${SITE_URL}/recall`,
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": `${SITE_URL}/#sitelink-free-trial`,
+        name: "Start Free Trial",
+        description: "Try Hireytics free with full access to recruiting, voice screening, and Recall.",
+        url: `${SITE_URL}/free-trial`,
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": `${SITE_URL}/#sitelink-onboarding`,
+        name: "AI Onboarding",
+        description: "Automated candidate-to-employee handoff, compliance documents, and ramp tracking.",
+        url: `${SITE_URL}/onboarding`,
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": `https://app.hireytics.com/auth#login`,
+        name: "Login / Sign Up",
+        description: "Sign in or create your Hireytics account to manage your hiring workspace.",
+        url: "https://app.hireytics.com/auth",
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": `${SITE_URL}/#sitelink-mid-market`,
+        name: "Mid-Market HR Platform",
+        description: "Consolidate point solutions into an all-in-one platform for 50-1,000 employees.",
+        url: `${SITE_URL}/solutions/mid-market`,
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": `${SITE_URL}/#sitelink-voice-interviews`,
+        name: "AI Voice Interviews",
+        description: "Asynchronous voice screening interviews with acoustic scoring.",
+        url: `${SITE_URL}/features/automated-interviews`,
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": `${SITE_URL}/#sitelink-candidate-screening`,
+        name: "Candidate Screening",
+        description: "Automated OCR resume screening, skill vector matching, and candidate ranking.",
+        url: `${SITE_URL}/features/candidate-screening`,
+      },
     ],
   };
 }
@@ -490,4 +539,168 @@ export function generateArticleSchema({
       "@id": `${SITE_URL}/#organization`,
     },
   };
+}
+
+export function generateOnboardingSchema() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/onboarding#software`,
+      name: "Hireytics AI Onboarding Software",
+      url: `${SITE_URL}/onboarding`,
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory: "Employee Onboarding & HR Automation",
+      operatingSystem: "Web",
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      description:
+        "Seamlessly transition hired candidates from AI voice interviews and Recall evaluations into automated employee onboarding, document collection, and day-one readiness.",
+      featureList: [
+        "One-Click Candidate-to-Hire Handoff (Zero Data Re-entry)",
+        "Automated Offer Letters, E-Signatures & Compliance Document Collection",
+        "Recall-Powered Onboarding Context Briefings for Managers",
+        "Role-Based 30-60-90 Day Ramp Tracking & Milestones",
+      ],
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        url: "https://app.hireytics.com/auth",
+        description: "14-day free trial including automated onboarding modules.",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/onboarding#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How does candidate data transfer from interview to onboarding in Hireytics?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Data transitions automatically. When a candidate accepts an offer in Hireytics, their parsed resume details, verified contact information, interview scorecards, and Recall notes instantly populate their employee onboarding record with zero manual data entry.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does Recall AI assist hiring managers during employee onboarding?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Recall compiles an automated executive onboarding briefing for the new hire's manager. It highlights verified technical proficiencies, problem-solving tendencies observed during voice screening, and recommended 30-day ramp objectives.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can Hireytics collect tax, banking, and compliance documents securely?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Hireytics provides secure, encrypted document upload portals compliant with US (W-4, I-9, state withholdings) and UK (P45, right to work, direct deposit) employment regulations with SOC-2 grade encryption.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can we configure custom 30-60-90 day milestone checklists?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Talent leaders can configure role-specific onboarding templates that trigger automated task assignments, check-ins, and IT provisioning checklists across the first 90 days.",
+          },
+        },
+      ],
+    },
+    generateBreadcrumbSchema([
+      { name: "Home", item: "/" },
+      { name: "Onboarding", item: "/onboarding" },
+    ]),
+  ];
+}
+
+export function generateFreeTrialSchema() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/free-trial#webpage`,
+      name: "Start Your Free Trial — AI Recruiting, Recall & Onboarding",
+      description:
+        "Try Hireytics free. Automate OCR resume screening, asynchronous AI voice interviews, Recall candidate memory, and onboarding in one affordable platform.",
+      url: `${SITE_URL}/free-trial`,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: "https://app.hireytics.com/auth",
+        description: "14-day full platform access with zero setup fees and no credit card required.",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/free-trial#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is included in the Hireytics 14-day free trial?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The free trial gives you unrestricted access to all core modules: AI Candidate Screening (OCR resume parsing), Asynchronous AI Voice Interviews, the Recall Hiring Memory & AI Chatbot engine, and Automated Employee Onboarding.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do I need a credit card to start the free trial?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "No credit card is required. You can launch your trial workspace instantly by registering at app.hireytics.com/auth.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How long does it take to set up Hireytics?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Most mid-market teams and tech companies are up and running in under 10 minutes. You can import existing candidate spreadsheets or post a live requisition immediately.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What happens at the end of the 14-day trial?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can choose to upgrade to one of our transparent monthly or annual plans starting at $99/mo (or £79/mo). All candidate evaluations, audio recordings, and Recall memory graphs remain securely saved.",
+          },
+        },
+      ],
+    },
+    generateBreadcrumbSchema([
+      { name: "Home", item: "/" },
+      { name: "Free Trial", item: "/free-trial" },
+    ]),
+  ];
+}
+
+export function generateAuthSchema() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/auth#webpage`,
+      name: "Login & Sign Up — Access Hireytics AI Workspace",
+      description:
+        "Sign in or create your Hireytics account at app.hireytics.com/auth to manage AI recruiting pipelines, voice interviews, Recall memory, and onboarding.",
+      url: `${SITE_URL}/auth`,
+      potentialAction: {
+        "@type": "Action",
+        name: "Login / Sign Up",
+        target: "https://app.hireytics.com/auth",
+      },
+    },
+    generateBreadcrumbSchema([
+      { name: "Home", item: "/" },
+      { name: "Login & Sign Up", item: "/auth" },
+    ]),
+  ];
 }

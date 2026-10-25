@@ -2,10 +2,9 @@ import type { ReactNode } from "react";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Client Onboarding",
-  description: "Set up your Hireytics workspace and configure hiring workflow preferences.",
+  title: "AI Employee & Candidate Onboarding Software",
+  description: "Seamlessly transition hired candidates from AI voice interviews and Recall evaluations into automated employee onboarding, document collection, and day-one readiness.",
   path: "/onboarding",
-  noIndex: true,
 });
 
 export default function OnboardingLayout({ children }: { children: ReactNode }) {

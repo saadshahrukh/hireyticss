@@ -54,7 +54,21 @@ Hireytics automates the entire recruitment lifecycle through five interconnected
 ### 5. Applicant Tracking System (ATS) (`/features/applicant-tracking`)
 * **URL:** https://hireytics.com/features/applicant-tracking
 * **Purpose:** Pipeline management and team collaboration.
-* **Capabilities:** Customizable hiring pipeline stages, panel scorecards, automated alerts, and bi-directional ATS connectors (Greenhouse, Lever, Workday, Slack).
+* **Capabilities:** Customizable hiring pipeline stages, panel scorecards, automated alerts, and bi-directional ATS connectors.
+
+### 6. AI Employee Onboarding Software (`/onboarding`)
+* **URL:** https://hireytics.com/onboarding
+* **Purpose:** Frictionless transition from offer acceptance to Day-1 employee readiness.
+* **Capabilities:** One-click candidate-to-employee handoff (zero data re-entry), automated offer letters and compliant document collection (US W-4/I-9 & UK P45/RTW), Recall executive onboarding briefs for managers, and 30-60-90 day milestone checklists.
+
+### 7. Free Trial Gateway (`/free-trial`)
+* **URL:** https://hireytics.com/free-trial
+* **Purpose:** 14-day full platform access with no credit card required.
+* **Capabilities:** Unrestricted trial of OCR resume parsing, AI voice interviews, Recall hiring memory, and employee onboarding.
+
+### 8. Authentication & Workspace Portal
+* **URL:** https://app.hireytics.com/auth
+* **Purpose:** Unified Login & Sign Up gateway for recruiters, hiring managers, and candidates.
 
 ---
 
@@ -77,11 +91,14 @@ Hireytics automates the entire recruitment lifecycle through five interconnected
 
 * **Legal Entity:** Hireytics Inc.
 * **Website:** https://hireytics.com
+* **App Portal:** https://app.hireytics.com/auth
 * **Founder & Head of Product:** Saad Shahrukh
 * **Contact Email:** contact@hireytics.com
 * **Geographic Focus:** United States (en-US) and United Kingdom (en-GB)
 * **Hosting Architecture:** Modern Cloud SaaS Web Application (Next.js App Router)
-* **Social Profiles:**
+* **Official Profiles:**
   * LinkedIn: https://www.linkedin.com/company/hireytics
+  * Product Hunt: https://www.producthunt.com/products/hireytics
   * X (Twitter): https://x.com/hireytics
   * Facebook: https://facebook.com/hireytics
+  * GitHub: https://github.com/hireytics

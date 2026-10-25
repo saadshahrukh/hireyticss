@@ -18,7 +18,8 @@ import {
   CheckCircle2,
   Building2,
   BarChart3,
-  Scale
+  Scale,
+  UserCheck
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MdArrowOutward } from "react-icons/md";
@@ -71,6 +72,14 @@ const featuresList: FeatureItem[] = [
     description: "Asynchronous voice screening with real-time transcription and rubric scoring.",
     icon: <Mic className="h-6 w-6 text-purple-600" />,
     iconColor: "bg-purple-50 text-purple-600 border-purple-100",
+  },
+  {
+    title: "AI Employee Onboarding",
+    href: "/onboarding",
+    description: "Automated candidate-to-hire handoff, compliance documents, and 30-60-90 ramp.",
+    icon: <UserCheck className="h-6 w-6 text-indigo-600" />,
+    iconColor: "bg-indigo-50 text-indigo-600 border-indigo-100",
+    badge: "New",
   },
   {
     title: "Talent Analytics & ROI",
@@ -403,7 +412,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
           {/* Desktop Right Actions */}
           <div className="hidden items-center gap-3 md:flex">
             <a
-              href={process.env.PORTAL_URL || "https://app.hireytics.com"}
+              href="https://app.hireytics.com/auth"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 transition hover:text-slate-950"
@@ -620,7 +629,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                 </Link>
 
                 <a
-                  href={process.env.PORTAL_URL || "https://app.hireytics.com"}
+                  href="https://app.hireytics.com/auth"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileDrawerOpen(false)}
