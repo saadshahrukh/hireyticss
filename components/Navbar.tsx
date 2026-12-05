@@ -1,161 +1,221 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { 
-  Menu, 
-  X, 
-  ArrowRight, 
-  Sparkles, 
-  ChevronRight, 
-  ChevronDown,
-  Brain, 
-  Mic, 
-  Layers, 
-  FileSearch, 
-  Bot, 
-  Zap,
-  Users,
-  CheckCircle2,
-  Building2,
-  BarChart3,
-  Scale,
-  UserCheck
-} from "lucide-react";
+import {
+  PiBrainDuotone,
+  PiCpuDuotone,
+  PiWaveformDuotone,
+  PiChartLineUpDuotone,
+  PiFileMagnifyingGlassDuotone,
+  PiKanbanDuotone,
+  PiUserCheckDuotone,
+  PiBuildingsDuotone,
+  PiRocketLaunchDuotone,
+  PiTerminalWindowDuotone,
+  PiUsersThreeDuotone,
+  PiScalesDuotone,
+  PiCompassDuotone,
+  PiBookOpenTextDuotone,
+  PiSlidersHorizontalDuotone,
+  PiCaretDownBold,
+  PiCaretRightBold,
+  PiArrowRightBold,
+  PiArrowUpRightBold,
+  PiListBold,
+  PiXBold,
+} from "react-icons/pi";
 import { motion, AnimatePresence } from "framer-motion";
-import { MdArrowOutward } from "react-icons/md";
 import Link from "next/link";
 import Image from "next/image";
 
-interface FeatureItem {
+type ActiveMenu = "features" | "solutions" | null;
+
+interface MegaMenuItem {
   title: string;
   href: string;
   description: string;
   icon: React.ReactNode;
-  iconColor: string;
   badge?: string;
 }
 
-const featuresList: FeatureItem[] = [
-  {
-    title: "Recall AI Intelligence",
-    href: "/recall",
-    description: "Hiring software that remembers context across your entire candidate lifecycle.",
-    icon: <Brain className="h-6 w-6 text-emerald-600" />,
-    iconColor: "bg-emerald-50 text-emerald-600 border-emerald-100",
-    badge: "Core AI",
-  },
-  {
-    title: "AI Recruiting Suite",
-    href: "/features/ai-recruiting",
-    description: "Autonomous candidate sourcing, qualification checks, and vector matching.",
-    icon: <Sparkles className="h-6 w-6 text-rose-500" />,
-    iconColor: "bg-rose-50 text-rose-500 border-rose-100",
-    badge: "Popular",
-  },
-  {
-    title: "Candidate Screening",
-    href: "/features/candidate-screening",
-    description: "OCR resume parsing, skill vector matching, and automated candidate ranking.",
-    icon: <FileSearch className="h-6 w-6 text-amber-500" />,
-    iconColor: "bg-amber-50 text-amber-500 border-amber-100",
-  },
-  {
-    title: "Applicant Tracking (ATS)",
-    href: "/features/applicant-tracking",
-    description: "Modern candidate pipeline management, scorecards, and velocity tracking.",
-    icon: <Layers className="h-6 w-6 text-sky-600" />,
-    iconColor: "bg-sky-50 text-sky-600 border-sky-100",
-  },
-  {
-    title: "AI Voice Interviews",
-    href: "/features/automated-interviews",
-    description: "Asynchronous voice screening with real-time transcription and rubric scoring.",
-    icon: <Mic className="h-6 w-6 text-purple-600" />,
-    iconColor: "bg-purple-50 text-purple-600 border-purple-100",
-  },
-  {
-    title: "AI Employee Onboarding",
-    href: "/onboarding",
-    description: "Automated candidate-to-hire handoff, compliance documents, and 30-60-90 ramp.",
-    icon: <UserCheck className="h-6 w-6 text-indigo-600" />,
-    iconColor: "bg-indigo-50 text-indigo-600 border-indigo-100",
-    badge: "New",
-  },
-  {
-    title: "Talent Analytics & ROI",
-    href: "/features",
-    description: "Monitor, analyze, and track hiring velocity, conversion rates, and team throughput.",
-    icon: <BarChart3 className="h-6 w-6 text-teal-600" />,
-    iconColor: "bg-teal-50 text-teal-600 border-teal-100",
-  },
-];
-
-interface SolutionItem {
-  title: string;
+interface QuickLinkItem {
+  label: string;
   href: string;
-  description: string;
-  icon: React.ReactNode;
-  iconColor: string;
-  badge?: string;
+  external?: boolean;
 }
 
-const solutionsList: SolutionItem[] = [
+const featureColumns: { heading: string; items: MegaMenuItem[] }[] = [
   {
-    title: "Mid-Market HR Platform",
-    href: "/solutions/mid-market",
-    description: "Consolidate point solutions into an all-in-one AI platform for 100–1,500 employees.",
-    icon: <Building2 className="h-6 w-6 text-indigo-600" />,
-    iconColor: "bg-indigo-50 text-indigo-600 border-indigo-100",
-    badge: "High Intent",
+    heading: "AI Intelligence",
+    items: [
+      {
+        title: "Recall AI Memory",
+        href: "/recall",
+        description:
+          "Hiring intelligence that remembers context across every candidate and interview.",
+        icon: <PiBrainDuotone className="h-[22px] w-[22px] text-violet-600" />,
+        badge: "Core AI",
+      },
+      {
+        title: "AI Recruiting Suite",
+        href: "/features/ai-recruiting",
+        description:
+          "Autonomous candidate sourcing, qualification checks, and semantic skill matching.",
+        icon: <PiCpuDuotone className="h-[22px] w-[22px] text-indigo-600" />,
+        badge: "Popular",
+      },
+      {
+        title: "AI Voice Interviews",
+        href: "/features/automated-interviews",
+        description:
+          "Asynchronous voice screening with real-time transcription and rubric scoring.",
+        icon: <PiWaveformDuotone className="h-[22px] w-[22px] text-fuchsia-600" />,
+      },
+      {
+        title: "Talent Analytics & ROI",
+        href: "/features",
+        description:
+          "Monitor hiring velocity, funnel conversion rates, and team throughput.",
+        icon: <PiChartLineUpDuotone className="h-[22px] w-[22px] text-emerald-600" />,
+      },
+    ],
   },
   {
-    title: "Tech Companies & Scaleups",
-    href: "/solutions/tech-companies",
-    description: "Screen software engineers and technical talent with objective rubrics and AI voice.",
-    icon: <Zap className="h-6 w-6 text-amber-500" />,
-    iconColor: "bg-amber-50 text-amber-500 border-amber-100",
-    badge: "Engineering",
-  },
-  {
-    title: "All-in-One vs Point Solutions",
-    href: "/compare/all-in-one-vs-point-solutions",
-    description: "Save $45,000+ per year and eliminate vendor integration sprawl.",
-    icon: <Scale className="h-6 w-6 text-rose-500" />,
-    iconColor: "bg-rose-50 text-rose-500 border-rose-100",
-    badge: "TCO Guide",
-  },
-  {
-    title: "Small Business & Startups",
-    href: "/solutions/small-business",
-    description: "Automate hiring without expensive recruiters or dedicated HR staff.",
-    icon: <Users className="h-6 w-6 text-sky-600" />,
-    iconColor: "bg-sky-50 text-sky-600 border-sky-100",
-  },
-  {
-    title: "Talent Acquisition Teams",
-    href: "/solutions/recruiting-teams",
-    description: "Scale recruiter capacity 3.5x with automated pipeline stages and memory.",
-    icon: <BarChart3 className="h-6 w-6 text-purple-600" />,
-    iconColor: "bg-purple-50 text-purple-600 border-purple-100",
+    heading: "Hiring Operations",
+    items: [
+      {
+        title: "Candidate Screening",
+        href: "/features/candidate-screening",
+        description:
+          "High-accuracy OCR resume parsing, skill vectors, and automated ranking.",
+        icon: <PiFileMagnifyingGlassDuotone className="h-[22px] w-[22px] text-amber-600" />,
+      },
+      {
+        title: "Applicant Tracking (ATS)",
+        href: "/features/applicant-tracking",
+        description:
+          "Modern candidate pipeline management, panel scorecards, and stage automation.",
+        icon: <PiKanbanDuotone className="h-[22px] w-[22px] text-sky-600" />,
+      },
+      {
+        title: "AI Employee Onboarding",
+        href: "/onboarding",
+        description:
+          "One-click candidate-to-hire handoff, compliance documents, and 30-60-90 ramp.",
+        icon: <PiUserCheckDuotone className="h-[22px] w-[22px] text-teal-600" />,
+        badge: "New",
+      },
+    ],
   },
 ];
+
+const featureQuickLinks: QuickLinkItem[] = [
+  { label: "Start 14-day free trial", href: "/free-trial" },
+  { label: "Interactive onboarding", href: "/onboarding" },
+  { label: "Pricing & plans", href: "/pricing" },
+  { label: "All-in-One vs point tools", href: "/compare/all-in-one-vs-point-solutions" },
+  { label: "Recruiting guides & blog", href: "/blog" },
+];
+
+const solutionColumns: { heading: string; items: MegaMenuItem[] }[] = [
+  {
+    heading: "By Company Size",
+    items: [
+      {
+        title: "Mid-Market HR Platform",
+        href: "/solutions/mid-market",
+        description:
+          "Consolidate point tools into one unified AI hiring platform for 100–1,500 employees.",
+        icon: <PiBuildingsDuotone className="h-[22px] w-[22px] text-indigo-600" />,
+        badge: "100–1,500",
+      },
+      {
+        title: "Tech Companies & Scaleups",
+        href: "/solutions/tech-companies",
+        description:
+          "Screen software engineers and technical talent with structured AI voice rubrics.",
+        icon: <PiTerminalWindowDuotone className="h-[22px] w-[22px] text-amber-600" />,
+        badge: "Engineering",
+      },
+      {
+        title: "Small Business & Startups",
+        href: "/solutions/small-business",
+        description:
+          "Automate resume screening and first-round interviews without a large HR team.",
+        icon: <PiRocketLaunchDuotone className="h-[22px] w-[22px] text-sky-600" />,
+      },
+    ],
+  },
+  {
+    heading: "By Team & Comparison",
+    items: [
+      {
+        title: "Talent Acquisition Teams",
+        href: "/solutions/recruiting-teams",
+        description:
+          "Scale recruiter capacity 3.5× with automated pipelines and institutional memory.",
+        icon: <PiUsersThreeDuotone className="h-[22px] w-[22px] text-purple-600" />,
+      },
+      {
+        title: "All-in-One vs Point Solutions",
+        href: "/compare/all-in-one-vs-point-solutions",
+        description:
+          "Save $45,000+ per year and eliminate fragmented recruiting vendor sprawl.",
+        icon: <PiScalesDuotone className="h-[22px] w-[22px] text-rose-600" />,
+        badge: "TCO Guide",
+      },
+      {
+        title: "Solutions Overview",
+        href: "/solutions",
+        description:
+          "Explore tailored recruiting and onboarding workflows for your organization.",
+        icon: <PiCompassDuotone className="h-[22px] w-[22px] text-emerald-600" />,
+      },
+    ],
+  },
+];
+
+const solutionQuickLinks: QuickLinkItem[] = [
+  { label: "Start 14-day free trial", href: "/free-trial" },
+  { label: "Launch workspace setup", href: "/onboarding" },
+  { label: "Compare platform pricing", href: "/pricing" },
+  { label: "Recall AI deep dive", href: "/recall" },
+  {
+    label: "Candidate & team login",
+    href: "https://app.hireytics.com/auth",
+    external: true,
+  },
+];
+
+const allFeaturesFlat = featureColumns.flatMap((col) => col.items);
+const allSolutionsFlat = solutionColumns.flatMap((col) => col.items);
 
 export default function Navbar({ solid = false }: { solid?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<ActiveMenu>(null);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  const [featuresOpen, setFeaturesOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileFeaturesExpanded, setMobileFeaturesExpanded] = useState(true);
   const [mobileSolutionsExpanded, setMobileSolutionsExpanded] = useState(true);
-  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const closeSolutionsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const isSolid = solid || scrolled || featuresOpen || solutionsOpen;
+  const isMenuOpen = activeMenu !== null;
+  const isSolid = solid || scrolled || isMenuOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveMenu(null);
+        setMobileDrawerOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   useEffect(() => {
@@ -169,242 +229,154 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
     };
   }, [mobileDrawerOpen]);
 
-  const handleFeaturesEnter = () => {
+  const openMenu = (menu: Exclude<ActiveMenu, null>) => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
-    setSolutionsOpen(false);
-    setFeaturesOpen(true);
+    setActiveMenu(menu);
   };
 
-  const handleFeaturesLeave = () => {
+  const scheduleClose = () => {
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     closeTimeoutRef.current = setTimeout(() => {
-      setFeaturesOpen(false);
-    }, 180);
+      setActiveMenu(null);
+    }, 160);
   };
 
-  const handleSolutionsEnter = () => {
-    if (closeSolutionsTimeoutRef.current) clearTimeout(closeSolutionsTimeoutRef.current);
-    setFeaturesOpen(false);
-    setSolutionsOpen(true);
+  const cancelClose = () => {
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
   };
 
-  const handleSolutionsLeave = () => {
-    closeSolutionsTimeoutRef.current = setTimeout(() => {
-      setSolutionsOpen(false);
-    }, 180);
+  const closeImmediately = () => {
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    setActiveMenu(null);
   };
+
+  const activeColumns =
+    activeMenu === "features" ? featureColumns : solutionColumns;
+  const activeQuickLinks =
+    activeMenu === "features" ? featureQuickLinks : solutionQuickLinks;
 
   return (
     <>
+      {/* Subtle page backdrop when full-width mega menu is open */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={closeImmediately}
+            aria-hidden="true"
+            className="fixed inset-0 z-40 hidden bg-slate-950/15 backdrop-blur-[1.5px] md:block"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Unified Fixed Navbar + Attached Full-Screen Width Mega Menu */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isSolid
+        onMouseLeave={scheduleClose}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+          isMenuOpen
+            ? "bg-white shadow-[0_24px_48px_-16px_rgba(15,23,42,0.14)]"
+            : isSolid
             ? "bg-white/95 backdrop-blur-xl shadow-xs border-b border-slate-200/80"
             : "bg-transparent"
         }`}
       >
         <nav className="section-container flex max-w-6xl items-center justify-between py-3.5 md:py-4">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="flex h-9 w-9 items-center justify-center shadow-slate-300/20 transition-transform duration-300 group-hover:scale-105">
-              <Image src="/logo-icon.png" alt="Hireytics Logo" width={32} height={32} className="object-contain" />
+          <Link
+            href="/"
+            onClick={closeImmediately}
+            className="flex items-center gap-2.5 group shrink-0"
+          >
+            <div className="flex h-9 w-9 items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <Image
+                src="/logo-icon.png"
+                alt="Hireytics Logo"
+                width={32}
+                height={32}
+                className="object-contain"
+              />
             </div>
             <span>
-              <Image src="/logo-grad.png" alt="Hireytics Logo" width={150} height={52} className="hidden h-7 w-auto md:block object-contain" />
+              <Image
+                src="/logo-grad.png"
+                alt="Hireytics Logo"
+                width={150}
+                height={52}
+                className="hidden h-7 w-auto md:block object-contain"
+              />
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden items-center gap-6 lg:gap-8 md:flex">
-            
-            {/* Features Mega Menu Trigger */}
-            <li 
-              className="relative"
-              onMouseEnter={handleFeaturesEnter}
-              onMouseLeave={handleFeaturesLeave}
-            >
+          {/* Desktop Navigation Triggers */}
+          <ul className="hidden items-center gap-2 lg:gap-3 md:flex">
+            {/* Features Trigger */}
+            <li onMouseEnter={() => openMenu("features")}>
               <Link
                 href="/features"
-                onClick={() => setFeaturesOpen(false)}
-                className={`flex items-center gap-1.5 text-sm font-medium transition-colors py-2 cursor-pointer ${
-                  featuresOpen ? "text-slate-950 font-semibold" : "text-slate-600 hover:text-slate-950"
+                onClick={closeImmediately}
+                onFocus={() => openMenu("features")}
+                aria-expanded={activeMenu === "features"}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
+                  activeMenu === "features"
+                    ? "bg-slate-100 font-semibold text-slate-950"
+                    : "font-medium text-slate-600 hover:bg-slate-100/70 hover:text-slate-950"
                 }`}
-                aria-expanded={featuresOpen}
               >
                 <span>Features</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    featuresOpen ? "rotate-180 text-slate-950" : "text-slate-400"
+                <PiCaretDownBold
+                  className={`h-3 w-3 transition-transform duration-200 ${
+                    activeMenu === "features"
+                      ? "rotate-180 text-slate-900"
+                      : "text-slate-400"
                   }`}
                 />
               </Link>
-
-              {/* Mega Menu Dropdown Container */}
-              <AnimatePresence>
-                {featuresOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.18, ease: "easeOut" }}
-                    className="absolute left-1/2 top-full -translate-x-[36%] pt-2.5 w-[660px] z-50 pointer-events-auto"
-                    onMouseEnter={handleFeaturesEnter}
-                    onMouseLeave={handleFeaturesLeave}
-                  >
-                    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.12)] backdrop-blur-2xl">
-                      <div className="grid grid-cols-2 gap-x-6 gap-y-5">
-                        {featuresList.map((item) => (
-                          <Link
-                            key={item.href + item.title}
-                            href={item.href}
-                            onClick={() => setFeaturesOpen(false)}
-                            className="group flex items-start gap-3.5 rounded-xl p-2 -m-2 transition-all duration-150 hover:bg-slate-50/80"
-                          >
-                            <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${item.iconColor} transition-transform duration-200 group-hover:scale-110 shadow-2xs`}>
-                              {item.icon}
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-[13.5px] font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                                  {item.title}
-                                </span>
-                                {item.badge && (
-                                  <span className="rounded-md bg-indigo-50 border border-indigo-100/80 px-1.5 py-0.2 text-[9px] font-bold text-indigo-700">
-                                    {item.badge}
-                                  </span>
-                                )}
-                              </div>
-                              <p className="text-[11.5px] text-slate-500 leading-snug mt-0.5">
-                                {item.description}
-                              </p>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-
-                      <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2 text-slate-500">
-                          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                          <span className="font-medium">Recall v1.0 Intelligence Live</span>
-                        </div>
-                        <Link
-                          href="/features"
-                          onClick={() => setFeaturesOpen(false)}
-                          className="font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 group/link"
-                        >
-                          <span>Explore all features & tour</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </li>
 
-            {/* Solutions Dropdown Trigger */}
-            <li 
-              className="relative"
-              onMouseEnter={handleSolutionsEnter}
-              onMouseLeave={handleSolutionsLeave}
-            >
+            {/* Solutions Trigger */}
+            <li onMouseEnter={() => openMenu("solutions")}>
               <Link
                 href="/solutions"
-                onClick={() => setSolutionsOpen(false)}
-                className={`flex items-center gap-1.5 text-sm font-medium transition-colors py-2 cursor-pointer ${
-                  solutionsOpen ? "text-slate-950 font-semibold" : "text-slate-600 hover:text-slate-950"
+                onClick={closeImmediately}
+                onFocus={() => openMenu("solutions")}
+                aria-expanded={activeMenu === "solutions"}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
+                  activeMenu === "solutions"
+                    ? "bg-slate-100 font-semibold text-slate-950"
+                    : "font-medium text-slate-600 hover:bg-slate-100/70 hover:text-slate-950"
                 }`}
-                aria-expanded={solutionsOpen}
               >
                 <span>Solutions</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    solutionsOpen ? "rotate-180 text-slate-950" : "text-slate-400"
+                <PiCaretDownBold
+                  className={`h-3 w-3 transition-transform duration-200 ${
+                    activeMenu === "solutions"
+                      ? "rotate-180 text-slate-900"
+                      : "text-slate-400"
                   }`}
                 />
               </Link>
-
-              {/* Solutions Dropdown Container */}
-              <AnimatePresence>
-                {solutionsOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.18, ease: "easeOut" }}
-                    className="absolute left-1/2 top-full -translate-x-[42%] pt-2.5 w-[660px] z-50 pointer-events-auto"
-                    onMouseEnter={handleSolutionsEnter}
-                    onMouseLeave={handleSolutionsLeave}
-                  >
-                    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.12)] backdrop-blur-2xl">
-                      <div className="grid grid-cols-2 gap-x-6 gap-y-4">
-                        {solutionsList.map((item) => (
-                          <Link
-                            key={item.href + item.title}
-                            href={item.href}
-                            onClick={() => setSolutionsOpen(false)}
-                            className="group flex items-start gap-3.5 rounded-xl p-2 -m-2 transition-all duration-150 hover:bg-slate-50/80"
-                          >
-                            <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${item.iconColor} transition-transform duration-200 group-hover:scale-110 shadow-2xs`}>
-                              {item.icon}
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-[13.5px] font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                                  {item.title}
-                                </span>
-                                {item.badge && (
-                                  <span className="rounded-md bg-indigo-50 border border-indigo-100/80 px-1.5 py-0.2 text-[9px] font-bold text-indigo-700">
-                                    {item.badge}
-                                  </span>
-                                )}
-                              </div>
-                              <p className="text-[11.5px] text-slate-500 leading-snug mt-0.5">
-                                {item.description}
-                              </p>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-
-                      <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <Link
-                          href="/compare/all-in-one-vs-point-solutions"
-                          onClick={() => setSolutionsOpen(false)}
-                          className="font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1"
-                        >
-                          <Scale className="h-3.5 w-3.5" />
-                          <span>All-in-One vs Point Solutions Cost Guide</span>
-                        </Link>
-                        <Link
-                          href="/solutions"
-                          onClick={() => setSolutionsOpen(false)}
-                          className="font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 group/link"
-                        >
-                          <span>All Solutions</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </li>
 
-            {/* Other Static Links */}
-            <li>
+            {/* Static Links */}
+            <li onMouseEnter={closeImmediately}>
               <Link
                 href="/pricing"
-                className="relative flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-black after:transition-all hover:after:w-full"
+                onClick={closeImmediately}
+                className="inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100/70 hover:text-slate-950"
               >
-                <span>Pricing</span>
+                Pricing
               </Link>
             </li>
-            <li>
+            <li onMouseEnter={closeImmediately}>
               <Link
                 href="/blog"
-                className="relative flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-black after:transition-all hover:after:w-full"
+                onClick={closeImmediately}
+                className="inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100/70 hover:text-slate-950"
               >
-                <span>Blog</span>
+                Blog
               </Link>
             </li>
           </ul>
@@ -415,14 +387,15 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
               href="https://app.hireytics.com/auth"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 transition hover:text-slate-950"
+              className="group inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition hover:text-slate-950"
             >
               <span className="underline">Login</span>
-              <MdArrowOutward className="text-base transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <PiArrowUpRightBold className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <Link
               href="/free-trial"
+              onClick={closeImmediately}
               className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:border-slate-300 hover:bg-slate-50"
             >
               Free Trial
@@ -430,10 +403,11 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
 
             <Link
               href="/onboarding"
+              onClick={closeImmediately}
               className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:brightness-110"
             >
               <span>Try Now</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <PiArrowRightBold className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -444,9 +418,133 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
             onClick={() => setMobileDrawerOpen(true)}
             aria-label="Open mobile navigation drawer"
           >
-            <Menu className="h-5 w-5" />
+            <PiListBold className="h-5 w-5" />
           </button>
         </nav>
+
+        {/* =====================================================================
+           Full-Screen Width Unified Mega Menu Panel (Desktop)
+           ===================================================================== */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              key={activeMenu}
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              onMouseEnter={cancelClose}
+              onMouseLeave={scheduleClose}
+              className="hidden w-full border-t border-slate-100 border-b border-slate-200/90 bg-white md:block"
+            >
+              <div className="section-container max-w-6xl py-8 lg:py-9">
+                <div className="grid grid-cols-12 gap-8 lg:gap-10">
+                  {/* Left & Middle Categorized Columns */}
+                  {activeColumns.map((column) => (
+                    <div key={column.heading} className="col-span-4">
+                      <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-400">
+                        {column.heading}
+                      </p>
+                      <div className="space-y-1.5">
+                        {column.items.map((item) => (
+                          <Link
+                            key={item.href + item.title}
+                            href={item.href}
+                            onClick={closeImmediately}
+                            className="group -mx-3 flex items-start gap-3.5 rounded-xl p-3 transition-colors duration-150 hover:bg-slate-50"
+                          >
+                            <span className="mt-0.5 shrink-0 transition-transform duration-150 group-hover:scale-105">
+                              {item.icon}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2">
+                                <span className="text-[14px] font-semibold text-slate-900 transition-colors group-hover:text-slate-950">
+                                  {item.title}
+                                </span>
+                                {item.badge && (
+                                  <span className="inline-flex items-center rounded-md border border-slate-200/90 bg-white px-1.5 py-0.5 text-[10.5px] font-medium leading-none text-slate-600 shadow-2xs">
+                                    {item.badge}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="mt-1 text-[12.5px] leading-[1.45] text-slate-500">
+                                {item.description}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* Right Tinted Sidebar Card (Matching Reference Style) */}
+                  <div className="col-span-4">
+                    <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/60 bg-slate-50/95 p-6">
+                      <div>
+                        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-400">
+                          {activeMenu === "features"
+                            ? "Get Started"
+                            : "Quick Actions"}
+                        </p>
+                        <ul className="space-y-3">
+                          {activeQuickLinks.map((qLink) => (
+                            <li key={qLink.label}>
+                              {qLink.external ? (
+                                <a
+                                  href={qLink.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={closeImmediately}
+                                  className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-slate-700 transition-colors hover:text-slate-950"
+                                >
+                                  <span>{qLink.label}</span>
+                                  <PiArrowUpRightBold className="h-3 w-3 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-700" />
+                                </a>
+                              ) : (
+                                <Link
+                                  href={qLink.href}
+                                  onClick={closeImmediately}
+                                  className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-slate-700 transition-colors hover:text-slate-950"
+                                >
+                                  <span>{qLink.label}</span>
+                                  <PiCaretRightBold className="h-3 w-3 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-slate-700" />
+                                </Link>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="mt-6 pt-4 border-t border-slate-200/70">
+                        <Link
+                          href={
+                            activeMenu === "features"
+                              ? "/features"
+                              : "/solutions"
+                          }
+                          onClick={closeImmediately}
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[13px] font-semibold text-slate-800 shadow-2xs transition-all hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950"
+                        >
+                          {activeMenu === "features" ? (
+                            <>
+                              <PiBookOpenTextDuotone className="h-4 w-4 text-slate-600" />
+                              <span>Explore all features</span>
+                            </>
+                          ) : (
+                            <>
+                              <PiSlidersHorizontalDuotone className="h-4 w-4 text-slate-600" />
+                              <span>View all solutions</span>
+                            </>
+                          )}
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* =========================================================================
@@ -469,12 +567,18 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 280 }}
-              className="fixed inset-y-0 right-0 z-50 flex w-[330px] max-w-[88vw] flex-col justify-between bg-white p-6 shadow-2xl overflow-y-auto"
+              className="fixed inset-y-0 right-0 z-50 flex w-[330px] max-w-[88vw] flex-col justify-between overflow-y-auto bg-white p-6 shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div className="flex items-center gap-2">
-                    <Image src="/logo-icon.png" alt="Hireytics" width={26} height={26} className="object-contain" />
+                    <Image
+                      src="/logo-icon.png"
+                      alt="Hireytics"
+                      width={26}
+                      height={26}
+                      className="object-contain"
+                    />
                     <span className="font-heading text-base font-bold text-slate-900">
                       Hire<span className="gradient-text">ytics</span>
                     </span>
@@ -485,51 +589,53 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                     className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100"
                     aria-label="Close drawer"
                   >
-                    <X className="h-4 w-4" />
+                    <PiXBold className="h-4 w-4" />
                   </button>
                 </div>
 
                 <div className="mt-4 space-y-2">
-                  
                   {/* Features Accordion */}
                   <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-2">
                     <button
                       type="button"
-                      onClick={() => setMobileFeaturesExpanded(!mobileFeaturesExpanded)}
+                      onClick={() =>
+                        setMobileFeaturesExpanded(!mobileFeaturesExpanded)
+                      }
                       className="flex w-full items-center justify-between px-2 py-2 text-sm font-bold text-slate-900"
                     >
                       <span className="flex items-center gap-2">
-                        <Sparkles className="h-4 w-4 text-indigo-600" /> Features
+                        <PiCpuDuotone className="h-4 w-4 text-indigo-600" />
+                        Features
                       </span>
-                      <ChevronDown
-                        className={`h-4 w-4 text-slate-400 transition-transform ${
+                      <PiCaretDownBold
+                        className={`h-3.5 w-3.5 text-slate-400 transition-transform ${
                           mobileFeaturesExpanded ? "rotate-180" : ""
                         }`}
                       />
                     </button>
 
                     {mobileFeaturesExpanded && (
-                      <div className="mt-2 space-y-1.5 border-t border-slate-200/60 pt-2">
-                        {featuresList.map((item) => (
+                      <div className="mt-2 space-y-1 border-t border-slate-200/60 pt-2">
+                        {allFeaturesFlat.map((item) => (
                           <Link
                             key={item.href + item.title}
                             href={item.href}
                             onClick={() => setMobileDrawerOpen(false)}
-                            className="flex items-start gap-3 rounded-xl p-2 text-xs font-semibold text-slate-800 transition hover:bg-white hover:text-indigo-600 shadow-2xs"
+                            className="flex items-start gap-3 rounded-xl p-2 text-xs font-semibold text-slate-800 transition hover:bg-white"
                           >
-                            <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${item.iconColor}`}>
-                              {item.icon}
-                            </div>
+                            <span className="mt-0.5 shrink-0">{item.icon}</span>
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-center justify-between">
-                                <span className="font-bold text-slate-900">{item.title}</span>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-semibold text-slate-900">
+                                  {item.title}
+                                </span>
                                 {item.badge && (
-                                  <span className="rounded bg-indigo-100 px-1.5 py-0.2 text-[9px] font-bold text-indigo-800">
+                                  <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[9.5px] font-medium text-slate-600">
                                     {item.badge}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[10.5px] font-normal text-slate-500 leading-tight mt-0.5 line-clamp-1">
+                              <p className="mt-0.5 line-clamp-1 text-[11px] font-normal leading-tight text-slate-500">
                                 {item.description}
                               </p>
                             </div>
@@ -543,41 +649,44 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                   <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-2">
                     <button
                       type="button"
-                      onClick={() => setMobileSolutionsExpanded(!mobileSolutionsExpanded)}
+                      onClick={() =>
+                        setMobileSolutionsExpanded(!mobileSolutionsExpanded)
+                      }
                       className="flex w-full items-center justify-between px-2 py-2 text-sm font-bold text-slate-900"
                     >
                       <span className="flex items-center gap-2">
-                        <Building2 className="h-4 w-4 text-indigo-600" /> Solutions
+                        <PiBuildingsDuotone className="h-4 w-4 text-indigo-600" />
+                        Solutions
                       </span>
-                      <ChevronDown
-                        className={`h-4 w-4 text-slate-400 transition-transform ${
+                      <PiCaretDownBold
+                        className={`h-3.5 w-3.5 text-slate-400 transition-transform ${
                           mobileSolutionsExpanded ? "rotate-180" : ""
                         }`}
                       />
                     </button>
 
                     {mobileSolutionsExpanded && (
-                      <div className="mt-2 space-y-1.5 border-t border-slate-200/60 pt-2">
-                        {solutionsList.map((item) => (
+                      <div className="mt-2 space-y-1 border-t border-slate-200/60 pt-2">
+                        {allSolutionsFlat.map((item) => (
                           <Link
                             key={item.href + item.title}
                             href={item.href}
                             onClick={() => setMobileDrawerOpen(false)}
-                            className="flex items-start gap-3 rounded-xl p-2 text-xs font-semibold text-slate-800 transition hover:bg-white hover:text-indigo-600 shadow-2xs"
+                            className="flex items-start gap-3 rounded-xl p-2 text-xs font-semibold text-slate-800 transition hover:bg-white"
                           >
-                            <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${item.iconColor}`}>
-                              {item.icon}
-                            </div>
+                            <span className="mt-0.5 shrink-0">{item.icon}</span>
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-center justify-between">
-                                <span className="font-bold text-slate-900">{item.title}</span>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-semibold text-slate-900">
+                                  {item.title}
+                                </span>
                                 {item.badge && (
-                                  <span className="rounded bg-indigo-100 px-1.5 py-0.2 text-[9px] font-bold text-indigo-800">
+                                  <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[9.5px] font-medium text-slate-600">
                                     {item.badge}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[10.5px] font-normal text-slate-500 leading-tight mt-0.5 line-clamp-1">
+                              <p className="mt-0.5 line-clamp-1 text-[11px] font-normal leading-tight text-slate-500">
                                 {item.description}
                               </p>
                             </div>
@@ -594,7 +703,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                     className="group flex items-center justify-between rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-950"
                   >
                     <span>Pricing</span>
-                    <ChevronRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+                    <PiCaretRightBold className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5" />
                   </Link>
 
                   {/* Blog */}
@@ -604,20 +713,20 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                     className="group flex items-center justify-between rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-950"
                   >
                     <span>Blog</span>
-                    <ChevronRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+                    <PiCaretRightBold className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </div>
 
               {/* Drawer Bottom Actions & Footer */}
-              <div className="border-t border-slate-100 pt-4 space-y-2.5 mt-6">
+              <div className="mt-6 space-y-2.5 border-t border-slate-100 pt-4">
                 <Link
                   href="/onboarding"
                   onClick={() => setMobileDrawerOpen(false)}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 hover:brightness-110"
                 >
                   <span>Try Now — Start Onboarding</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <PiArrowRightBold className="h-4 w-4" />
                 </Link>
 
                 <Link
@@ -635,8 +744,8 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                   onClick={() => setMobileDrawerOpen(false)}
                   className="flex w-full items-center justify-center gap-1.5 py-2 text-xs font-semibold text-slate-600 hover:text-slate-950"
                 >
-                  <span className="underline">Candidate & Team Login</span>
-                  <MdArrowOutward className="text-sm" />
+                  <span className="underline">Candidate &amp; Team Login</span>
+                  <PiArrowUpRightBold className="h-3.5 w-3.5" />
                 </a>
 
                 <div className="flex items-center justify-between pt-1 text-[10.5px] text-slate-400">

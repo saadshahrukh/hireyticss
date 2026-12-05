@@ -197,8 +197,8 @@ function OnboardingContent() {
   const currentPercentage = steps[step].percentage;
 
   return (
-    <div className="min-h-screen bg-[#f2f6f5] px-3 pb-5 pt-24 sm:px-5 sm:pb-7 sm:pt-24">
-      <div className="mx-auto grid min-h-[680px] w-full max-w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_24px_80px_rgba(17,54,56,0.10)] lg:min-h-[calc(100vh-7.5rem)] lg:grid-cols-[0.98fr_1.02fr]">
+    <div className="w-full bg-white pt-[69px]">
+      <div className="grid min-h-[calc(100vh-69px)] w-full overflow-hidden bg-white lg:grid-cols-[0.98fr_1.02fr]">
         
         {/* Left Branded Sidebar */}
         <aside className="relative order-2 flex min-h-[430px] items-end overflow-hidden bg-[#073f43] lg:order-2 lg:min-h-[680px]">
