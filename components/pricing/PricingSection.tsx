@@ -1,10 +1,15 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { CalendarClock } from "lucide-react";
+import { PiCalendarDotsDuotone, PiCheckBold, PiPlusCircleDuotone } from "react-icons/pi";
 import BillingToggle, { type BillingPeriod } from "@/components/pricing/BillingToggle";
 import PricingCard from "@/components/pricing/PricingCard";
-import { plans } from "@/components/pricing/data";
+import {
+  plans,
+  prepaidCapacityAddons,
+  includedCommercialServices,
+} from "@/components/pricing/data";
+import { RecallInfoTooltip } from "@/components/ui/Tooltip";
 import { useState } from "react";
 
 export default function PricingSection() {
@@ -16,13 +21,13 @@ export default function PricingSection() {
         <div className="section-header">
           <p className="section-eyebrow">Pricing</p>
           <h1 className="section-title">
-            Plans that scale with your{" "}
-            <span className="text-black">hiring ambitions</span>
+            Built for recruitment teams.{" "}
+            <span className="text-black">Priced for organizations.</span>
           </h1>
           <p className="section-desc">
-            Start free, grow with confidence. Every plan includes the core HRM
-            platform — pick the AI interview capacity and analytics depth that
-            matches your team.
+            Start free, grow with confidence. Every plan includes pooled Voice AI
+            credits, Recall hiring memory, and ATS screening — billed per
+            organization, not per recruiter seat.
           </p>
 
           <div className="mt-10 flex justify-center">
@@ -38,11 +43,87 @@ export default function PricingSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.35 }}
-              className="grid grid-cols-1 gap-6 overflow-visible sm:grid-cols-2 xl:grid-cols-5"
             >
-              {plans.map((plan, i) => (
-                <PricingCard key={plan.id} plan={plan} index={i} />
-              ))}
+              <div className="grid grid-cols-1 gap-6 overflow-visible sm:grid-cols-2 xl:grid-cols-5">
+                {plans.map((plan, i) => (
+                  <PricingCard key={plan.id} plan={plan} index={i} />
+                ))}
+              </div>
+
+              {/* Organization Pooled Allowance Note */}
+              <p className="mx-auto mt-10 max-w-3xl text-center text-xs sm:text-sm leading-relaxed text-slate-500">
+                All paid subscriptions are billed per organization. AI allowances are
+                pooled across your entire recruitment team, not allocated separately to
+                each recruiter.
+              </p>
+
+              {/* Simple Prepaid Additional AI Capacity */}
+              <div className="mx-auto mt-14 max-w-5xl rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-slate-100 pb-5">
+                  <div>
+                    <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                      <PiPlusCircleDuotone className="h-4 w-4 text-blue-600" />
+                      <span>Additional AI Capacity</span>
+                    </p>
+                    <h2 className="mt-1 !font-sans !text-xl font-bold tracking-tight text-slate-900">
+                      Simple prepaid capacity top-ups
+                    </h2>
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    Add extra usage anytime without upgrading your monthly tier.
+                  </p>
+                </div>
+
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {prepaidCapacityAddons.map((addon) => (
+                    <div
+                      key={addon.title}
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 transition-colors hover:border-slate-300 hover:bg-white"
+                    >
+                      <div>
+                        <p className="text-sm font-bold text-slate-900">
+                          {addon.isRecall ? (
+                            <RecallInfoTooltip>{addon.title}</RecallInfoTooltip>
+                          ) : (
+                            addon.title
+                          )}
+                        </p>
+                        {addon.subtitle && (
+                          <p className="mt-1 text-xs text-slate-500">{addon.subtitle}</p>
+                        )}
+                      </div>
+                      <div className="mt-4 flex items-baseline justify-between border-t border-slate-200/60 pt-3">
+                        <span className="text-[11px] font-medium text-slate-400">Prepaid pack</span>
+                        <span className="font-mono text-lg font-extrabold text-slate-900">
+                          {addon.price}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Always Included Services Strip */}
+                <div className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {includedCommercialServices.map((service) => (
+                    <div
+                      key={service.label}
+                      className="flex items-center justify-between gap-2 rounded-xl bg-slate-50/80 px-3.5 py-2.5 text-xs"
+                    >
+                      <span className="flex items-center gap-1.5 font-medium text-slate-600">
+                        <PiCheckBold className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        <span>{service.label}</span>
+                      </span>
+                      <span
+                        className={`shrink-0 font-bold ${
+                          service.value === "Free" ? "text-emerald-700" : "text-slate-700"
+                        }`}
+                      >
+                        {service.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </motion.div>
           ) : (
             <motion.div
@@ -60,7 +141,7 @@ export default function PricingSection() {
 
                 <div className="relative">
                   <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-black shadow-lg shadow-slate-400/20">
-                    <CalendarClock className="h-8 w-8 text-white" />
+                    <PiCalendarDotsDuotone className="h-8 w-8 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-slate-900">
                     Annual billing coming soon
@@ -82,7 +163,6 @@ export default function PricingSection() {
             </motion.div>
           )}
         </AnimatePresence>
-
       </div>
     </section>
   );

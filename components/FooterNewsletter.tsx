@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, Loader2 } from "lucide-react";
+import Image from "next/image";
+import { PiCheckBold, PiSpinnerGapBold } from "react-icons/pi";
 
 export default function FooterNewsletter() {
   const [email, setEmail] = useState("");
@@ -81,10 +82,10 @@ export default function FooterNewsletter() {
             className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-sky-500 via-purple-500 to-pink-500 px-4 sm:px-5 py-2 text-xs font-semibold text-white shadow-[0_6px_20px_-4px_rgba(168,85,247,0.75)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:opacity-65 cursor-pointer"
           >
             {status === "loading" ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <PiSpinnerGapBold className="h-3.5 w-3.5 animate-spin" />
             ) : status === "success" ? (
               <>
-                <Check className="h-3.5 w-3.5" />
+                <PiCheckBold className="h-3.5 w-3.5" />
                 <span>Joined</span>
               </>
             ) : (
@@ -104,6 +105,40 @@ export default function FooterNewsletter() {
           </p>
         )}
       </form>
+
+      {/* Compliance Logos below Subscribe Input */}
+      <div className="mt-5 flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <div
+            title="EU GDPR Compliant"
+            className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-white/25 shadow-[0_6px_18px_-4px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:scale-105"
+          >
+            <Image
+              src="/gdpr.jpg"
+              alt="EU GDPR Compliant"
+              width={44}
+              height={44}
+              className="h-full w-full rounded-full object-contain"
+            />
+          </div>
+          <div
+            title="CCPA Compliant"
+            className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white/95 p-0.5 ring-1 ring-white/25 shadow-[0_6px_18px_-4px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:scale-105"
+          >
+            <Image
+              src="/CCPA-Badge.webp"
+              alt="CCPA Compliant"
+              width={44}
+              height={44}
+              className="h-full w-full rounded-full object-contain"
+            />
+          </div>
+        </div>
+        <div className="text-[11px] leading-snug text-slate-400">
+          <p className="font-semibold text-slate-200">Privacy &amp; Compliance</p>
+          <p>EU GDPR &amp; CCPA Ready</p>
+        </div>
+      </div>
     </div>
   );
 }

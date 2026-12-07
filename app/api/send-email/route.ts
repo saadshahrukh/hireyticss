@@ -52,7 +52,22 @@ function sendBrevoRequest(apiKey: string, path: string, method = "GET", body: an
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { formType, subject, data } = body;
+    const {
+      formType,
+      subject,
+      data = {},
+      sendCustomerConfirmation = false,
+      customerEmail,
+      customerName,
+      confirmationDetails,
+    } = body;
+
+    const escapeHtml = (value: unknown) =>
+      String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 
     const apiKey = process.env.BREVO_API || process.env.BREVO_API_KEY;
 
@@ -205,9 +220,150 @@ export async function POST(request: Request) {
 
     console.log("Brevo email sent successfully, messageId:", sendRes.data?.messageId);
 
+    // 4. Optional instant confirmation email to the customer via Brevo (always prefer personal email over work email)
+    let customerEmailSent = false;
+    const recipientEmail = String(
+      customerEmail || data.personalEmail || data.email || leadEmail || ""
+    ).trim();
+    const recipientName = String(customerName || leadName || "there").trim();
+
+    if (
+      sendCustomerConfirmation &&
+      recipientEmail &&
+      recipientEmail.includes("@") &&
+      recipientEmail.toLowerCase() !== "info@hireytics.com"
+    ) {
+      const planLabel = escapeHtml(confirmationDetails?.planName || data.selectedPlan || "Hireytics Workspace");
+      const billingLabel = escapeHtml(confirmationDetails?.billingCycle || data.billingCycle || "Monthly");
+      const priceLabel = escapeHtml(confirmationDetails?.priceLabel || data.estimatedPrice || data.estimatedRate || data.monthlyCharge || "Confirmed on invoice");
+      const companyLabel = escapeHtml(confirmationDetails?.companyName || company);
+      const orderRef = escapeHtml(confirmationDetails?.orderReference || data.orderReference || "");
+      const paymentPref = escapeHtml(confirmationDetails?.paymentMethod || data.billingPreference || "Official Payment Link");
+      const safeName = escapeHtml(recipientName);
+
+      const customerHtml = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8" />
+          <title>Hireytics Order Summary Confirmation</title>
+        </head>
+        <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F8FAFC; margin: 0; padding: 32px 16px;">
+          <div style="max-width: 580px; margin: 0 auto; background-color: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E2E8F0;">
+            <div style="background: linear-gradient(135deg, #0047FF 0%, #0074FF 55%, #00A3FF 100%); padding: 28px 24px; text-align: center;">
+              <h1 style="color: #FFFFFF; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.4px;">
+                Hireytics
+              </h1>
+              <p style="color: #E0F2FE; margin: 8px 0 0 0; font-size: 13px; font-weight: 600;">
+                Order Summary &amp; Activation Confirmation
+              </p>
+              ${orderRef ? `<div style="display: inline-block; margin-top: 12px; background-color: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 4px 14px; color: #FFFFFF; font-size: 12px; font-weight: 700; font-family: monospace;">Order Ref: ${orderRef}</div>` : ""}
+            </div>
+
+            <div style="padding: 28px 24px;">
+              <p style="color: #0F172A; font-size: 15px; font-weight: 700; margin: 0 0 12px 0;">
+                Hi ${safeName},
+              </p>
+              <p style="color: #475569; font-size: 14px; line-height: 1.65; margin: 0 0 20px 0;">
+                Congratulations — we have received your Hireytics plan request. <strong>No payment has been charged today.</strong>
+              </p>
+
+              <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px 18px; margin-bottom: 20px;">
+                <p style="margin: 0 0 10px 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748B;">
+                  Order Summary
+                </p>
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                  ${orderRef ? `<tr><td style="padding: 6px 0; color: #64748B;">Order Reference</td><td style="padding: 6px 0; color: #0F172A; font-weight: 700; font-family: monospace; text-align: right;">${orderRef}</td></tr>` : ""}
+                  <tr>
+                    <td style="padding: 6px 0; color: #64748B;">Company</td>
+                    <td style="padding: 6px 0; color: #0F172A; font-weight: 600; text-align: right;">${companyLabel}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 0; color: #64748B;">Selected Plan</td>
+                    <td style="padding: 6px 0; color: #0F172A; font-weight: 600; text-align: right;">${planLabel}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 0; color: #64748B;">Billing Cycle</td>
+                    <td style="padding: 6px 0; color: #0F172A; font-weight: 600; text-align: right;">${billingLabel}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 0; color: #64748B;">Preferred Method</td>
+                    <td style="padding: 6px 0; color: #0F172A; font-weight: 600; text-align: right;">${paymentPref}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 0; color: #64748B;">Estimated Total</td>
+                    <td style="padding: 6px 0; color: #0047FF; font-weight: 700; text-align: right;">${priceLabel}</td>
+                  </tr>
+                </table>
+              </div>
+
+              <div style="background-color: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;">
+                <p style="margin: 0; font-size: 13px; color: #1E3A8A; line-height: 1.65;">
+                  <strong>What happens next?</strong><br />
+                  1. You will receive your official payment link directly from <strong>info@hireytics.com</strong>${orderRef ? ` referencing <strong>${orderRef}</strong>` : ""}.<br />
+                  2. Complete payment using that verified link.<br />
+                  3. Once payment is confirmed, you will receive your workspace login link along with your account credentials.
+                </p>
+              </div>
+
+              <div style="background-color: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px;">
+                <p style="margin: 0; font-size: 12.5px; color: #92400E; line-height: 1.6;">
+                  <strong>Important Security Notice:</strong> Official Hireytics payment links are sent <strong>exclusively from info@hireytics.com</strong>. If you receive a payment link from any other email address, treat it as a scam — Hireytics does not issue refunds for payments made to unauthorized senders.
+                </p>
+              </div>
+
+              <p style="color: #64748B; font-size: 13px; line-height: 1.6; margin: 0;">
+                Questions about your order? Contact us at
+                <a href="mailto:info@hireytics.com" style="color: #0047FF; font-weight: 600; text-decoration: none;">info@hireytics.com</a>.
+              </p>
+            </div>
+
+            <div style="background-color: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 16px 24px; text-align: center;">
+              <p style="color: #94A3B8; font-size: 11px; margin: 0;">
+                &copy; ${new Date().getFullYear()} Hireytics Inc. All rights reserved.
+              </p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      try {
+        const customerPayload = {
+          sender: {
+            name: "Hireytics Onboarding",
+            email: senderEmail,
+          },
+          to: [
+            {
+              email: recipientEmail,
+              name: recipientName,
+            },
+          ],
+          replyTo: {
+            email: "info@hireytics.com",
+            name: "Hireytics Billing & Onboarding",
+          },
+          subject: orderRef
+            ? `[${orderRef}] Hireytics ${confirmationDetails?.planName || "Workspace"} Order Confirmation`
+            : `We received your Hireytics ${confirmationDetails?.planName || "Workspace"} request`,
+          htmlContent: customerHtml,
+        };
+
+        const customerRes = await sendBrevoRequest(apiKey, "/v3/smtp/email", "POST", customerPayload);
+        customerEmailSent = customerRes.status < 400;
+        if (!customerEmailSent) {
+          console.warn("Customer confirmation email failed via Brevo:", customerRes.data);
+        }
+      } catch (confirmErr) {
+        console.warn("Customer confirmation email error:", confirmErr);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       messageId: sendRes.data?.messageId || "sent",
+      customerEmailSent,
     });
   } catch (error: any) {
     console.error("Error in /api/send-email:", error);

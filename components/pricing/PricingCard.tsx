@@ -1,32 +1,35 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { PiCaretDownBold, PiCheckBold, PiStarFourFill } from "react-icons/pi";
 import { ButtonLink } from "@/components/ui/Button";
-import { Tooltip } from "@/components/ui/Tooltip";
+import { Tooltip, RecallInfoTooltip } from "@/components/ui/Tooltip";
 import type { Plan } from "@/components/pricing/data";
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 
 function FeatureRow({ feature }: { feature: Plan["features"][0] }) {
   const [accordionOpen, setAccordionOpen] = useState(false);
 
   return (
     <li className="flex items-start gap-2.5 text-sm text-slate-600">
-      <Check className="mt-0.5 h-4 w-4 shrink-0 text-slate-900" strokeWidth={2.5} />
+      <PiCheckBold className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-900" />
       <span className="leading-snug">
-        {feature.text}
+        {feature.isRecall ? (
+          <RecallInfoTooltip>{feature.text}</RecallInfoTooltip>
+        ) : (
+          feature.text
+        )}
         {feature.tooltip && <Tooltip content={feature.tooltip} />}
         {feature.accordion && (
-          <span className="block mt-1">
+          <span className="mt-1 block">
             <button
               type="button"
               onClick={() => setAccordionOpen(!accordionOpen)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700 cursor-pointer"
             >
               View {feature.accordion.title}
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${accordionOpen ? "rotate-180" : ""}`}
+              <PiCaretDownBold
+                className={`h-3 w-3 transition-transform ${accordionOpen ? "rotate-180" : ""}`}
               />
             </button>
             {accordionOpen && (
@@ -77,15 +80,18 @@ export default function PricingCard({ plan, index }: PricingCardProps) {
       {isPopular && (
         <div className="absolute -top-3.5 left-1/2 z-10 -translate-x-1/2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-black px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-lg shadow-slate-400/15">
-            <Sparkles className="h-3.5 w-3.5" />
-            Most Popular
+            <PiStarFourFill className="h-3 w-3 text-sky-300" />
+            {plan.badgeText || "Recommended"}
           </span>
         </div>
       )}
 
       <div className={`flex flex-1 flex-col p-6 ${isPopular ? "pt-8" : ""}`}>
         <div className="mb-6">
-          <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
+          <h3 className="!font-sans !text-lg font-bold text-slate-900">{plan.name}</h3>
+          {plan.subtitle && !isCustom && (
+            <p className="mt-1 text-xs text-slate-500">{plan.subtitle}</p>
+          )}
           {isCustom ? (
             <div className="mt-4">
               <p className="text-2xl font-bold tracking-tight text-slate-900">
@@ -98,11 +104,20 @@ export default function PricingCard({ plan, index }: PricingCardProps) {
               )}
             </div>
           ) : (
-            <div className="mt-4 flex items-baseline gap-1">
-              <span className="text-4xl font-extrabold tracking-tight text-slate-900">
-                ${plan.price}
-              </span>
-              <span className="text-sm font-medium text-slate-500">/month</span>
+            <div className="mt-4">
+              <div className="flex items-baseline gap-1">
+                <span className="text-4xl font-extrabold tracking-tight text-slate-900">
+                  ${plan.price}
+                </span>
+                {plan.price !== 0 && (
+                  <span className="text-sm font-medium text-slate-500">/month</span>
+                )}
+              </div>
+              {plan.billingNote && (
+                <p className="mt-1 text-xs font-medium text-slate-400">
+                  {plan.billingNote}
+                </p>
+              )}
             </div>
           )}
         </div>
