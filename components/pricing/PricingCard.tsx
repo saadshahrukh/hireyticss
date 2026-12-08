@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { PiCaretDownBold, PiCheckBold, PiStarFourFill } from "react-icons/pi";
 import { ButtonLink } from "@/components/ui/Button";
+import { LayeredRippleButton } from "@/components/ui/AnimatedButtons";
 import { Tooltip, RecallInfoTooltip } from "@/components/ui/Tooltip";
 import type { Plan } from "@/components/pricing/data";
 import { useState } from "react";
@@ -134,13 +135,19 @@ export default function PricingCard({ plan, index }: PricingCardProps) {
           ))}
         </ul>
 
-        <ButtonLink
-          href={plan.ctaHref}
-          variant={plan.ctaVariant}
-          className={`w-full ${isPopular ? "!rounded-xl" : ""}`}
-        >
-          {plan.cta}
-        </ButtonLink>
+        {isPopular ? (
+          <LayeredRippleButton href={plan.ctaHref} size="md" className="w-full">
+            <span>{plan.cta}</span>
+          </LayeredRippleButton>
+        ) : (
+          <ButtonLink
+            href={plan.ctaHref}
+            variant={plan.ctaVariant}
+            className="w-full"
+          >
+            {plan.cta}
+          </ButtonLink>
+        )}
       </div>
     </motion.article>
   );

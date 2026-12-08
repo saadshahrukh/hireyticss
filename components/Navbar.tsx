@@ -27,6 +27,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { LayeredRippleButton, ExploreSlideButton } from "@/components/ui/AnimatedButtons";
 
 type ActiveMenu = "features" | "solutions" | null;
 
@@ -393,22 +394,22 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
               <PiArrowUpRightBold className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
-            <Link
+            <ExploreSlideButton
               href="/free-trial"
+              size="sm"
               onClick={closeImmediately}
-              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:border-slate-300 hover:bg-slate-50"
             >
               Free Trial
-            </Link>
+            </ExploreSlideButton>
 
-            <Link
+            <LayeredRippleButton
               href="/onboarding"
+              size="sm"
               onClick={closeImmediately}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:brightness-110"
             >
               <span>Try Now</span>
               <PiArrowRightBold className="h-3.5 w-3.5" />
-            </Link>
+            </LayeredRippleButton>
           </div>
 
           {/* Mobile Hamburger Toggle Button */}
@@ -720,22 +721,24 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
 
               {/* Drawer Bottom Actions & Footer */}
               <div className="mt-6 space-y-2.5 border-t border-slate-100 pt-4">
-                <Link
+                <LayeredRippleButton
                   href="/onboarding"
+                  size="md"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 hover:brightness-110"
+                  className="w-full"
                 >
                   <span>Try Now — Start Onboarding</span>
                   <PiArrowRightBold className="h-4 w-4" />
-                </Link>
+                </LayeredRippleButton>
 
-                <Link
+                <ExploreSlideButton
                   href="/free-trial"
+                  size="md"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-800 shadow-2xs hover:bg-slate-50"
+                  className="w-full justify-between"
                 >
-                  <span>Start 14-Day Free Trial</span>
-                </Link>
+                  Start 14-Day Free Trial
+                </ExploreSlideButton>
 
                 <a
                   href="https://app.hireytics.com/auth"

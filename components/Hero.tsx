@@ -27,7 +27,7 @@ import {
   Lock,
 } from "lucide-react";
 import { RiProgress3Line } from "react-icons/ri";
-import { ButtonLink } from "@/components/ui/Button";
+import { LayeredRippleButton, ExploreSlideButton } from "@/components/ui/AnimatedButtons";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { RiLightbulbAiFill } from "react-icons/ri";
@@ -52,7 +52,7 @@ export default function Hero() {
           <HeroCopy />
         </div>
       </main>
-      <div className="relative">
+      <div id="walkthrough" className="relative scroll-mt-20">
         <hr className="hl" />
         <div className="mx-auto w-full max-w-[1360px] py-10 px-6 pb-20 lg:px-10">
           <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
@@ -93,19 +93,24 @@ function HeroCopy() {
       <p className="mt-5 max-w-[640px] text-[15.5px] leading-relaxed text-muted-foreground">
         Transform the entire talent journey with Hireytics that automates screening, AI-led Realtime interviews, analytics, hiring, negotiations, onboarding, and workforce operations—helping your team save time, reduce complexity, and focus on people instead of processes.
       </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <a
-          href="/onboarding"
-          className="group inline-flex items-center gap-2 rounded-lg bg-[color:var(--primary)] px-5 py-3 text-[14px] font-semibold text-[color:var(--primary-foreground)] shadow-[0_10px_40px_-10px_var(--ring)] transition hover:brightness-110"
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <LayeredRippleButton href="/onboarding" size="md">
+          <span>Start onboarding</span>
+          <span aria-hidden>→</span>
+        </LayeredRippleButton>
+        <ExploreSlideButton
+          href="#walkthrough"
+          size="md"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById("walkthrough")?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }}
         >
-          Start onboarding
-          <span className="transition group-hover:translate-x-0.5" aria-hidden>
-            →
-          </span>
-        </a>
-        <button className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-[14px] font-medium text-foreground/90 transition hover:bg-surface-2">
-          <PlayIcon /> Watch 90s tour
-        </button>
+          Watch 90s tour
+        </ExploreSlideButton>
       </div>
       <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Stat label="Faster hires" value="22×" />

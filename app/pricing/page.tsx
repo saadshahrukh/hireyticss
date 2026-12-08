@@ -6,7 +6,7 @@ import PricingFAQ from "@/components/pricing/PricingFAQ";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { FadeIn } from "@/components/ui/Motion";
-import { ButtonLink } from "@/components/ui/Button";
+import { LayeredRippleButton, ExploreSlideButton } from "@/components/ui/AnimatedButtons";
 import { buildMetadata } from "@/lib/seo";
 import { generateSoftwareApplicationSchema, generateBreadcrumbSchema } from "@/lib/schema";
 
@@ -52,12 +52,12 @@ export default function PricingPage() {
                     Our team will walk you through your hiring volume, custom workflow needs, and integration goals to build a tailored plan.
                   </p>
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                    <ButtonLink href="/#inquiry" variant="primary">
-                      Request a Demo
-                    </ButtonLink>
-                    <ButtonLink href="/#inquiry" variant="secondary">
+                    <LayeredRippleButton href="/onboarding" size="md">
+                      <span>Request a Demo</span>
+                    </LayeredRippleButton>
+                    <ExploreSlideButton href="mailto:info@hireytics.com" size="md">
                       Talk to Sales
-                    </ButtonLink>
+                    </ExploreSlideButton>
                   </div>
                 </div>
               </div>

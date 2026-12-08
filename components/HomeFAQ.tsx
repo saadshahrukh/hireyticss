@@ -3,8 +3,8 @@
 import { FadeIn } from "@/components/ui/Motion";
 import { Accordion } from "@/components/ui/Accordion";
 import { HOME_BRAND_FAQS } from "@/lib/schema";
-import Link from "next/link";
-import { ArrowRight, HelpCircle } from "lucide-react";
+import { LayeredRippleButton, ExploreSlideButton } from "@/components/ui/AnimatedButtons";
+import { PiArrowRightBold, PiQuestionDuotone } from "react-icons/pi";
 
 export default function HomeFAQ() {
   return (
@@ -13,7 +13,7 @@ export default function HomeFAQ() {
         <FadeIn>
           <div className="text-center max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-100/80 px-3 py-1 text-xs font-bold text-sky-800 mb-4">
-              <HelpCircle className="h-3.5 w-3.5" />
+              <PiQuestionDuotone className="h-4 w-4" />
               <span>FREQUENTLY ASKED QUESTIONS</span>
             </div>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
@@ -50,20 +50,14 @@ export default function HomeFAQ() {
                 Explore our in-depth guides on AI recruiting software, voice screening benchmarks, and Recall architecture.
               </p>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <Link
-                href="/recall"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
-              >
-                <span>Explore Recall</span>
-              </Link>
-              <Link
-                href="/free-trial"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 px-4 py-2 rounded-xl shadow-xs transition-colors"
-              >
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <ExploreSlideButton href="/recall" size="sm">
+                Explore Recall
+              </ExploreSlideButton>
+              <LayeredRippleButton href="/free-trial" size="sm">
                 <span>Start Free Trial</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+                <PiArrowRightBold className="h-3.5 w-3.5" />
+              </LayeredRippleButton>
             </div>
           </div>
         </FadeIn>

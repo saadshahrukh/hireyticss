@@ -187,3 +187,131 @@ h6 {
 .section-desc {
   @apply mt-5 text-base leading-relaxed text-slate-600 sm:text-lg;
 }
+
+/* =========================================================================
+   Hireytics Layered Liquid-Ripple Kinetic Pill Button (Blue / Purple / Pink)
+   ========================================================================= */
+.btn-layered {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  background-color: transparent;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.3s ease;
+}
+
+.btn-layered:active {
+  transform: scale(0.97);
+}
+
+.btn-layered-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0047ff 0%, #4f46e5 55%, #7c3aed 100%);
+  transform: scale(1);
+  transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+  display: block;
+}
+
+.btn-layered:hover .btn-layered-bg {
+  transform: scale(1.015);
+}
+
+.btn-layered-layers {
+  position: absolute;
+  left: 50%;
+  top: -60%;
+  transform: translateX(-50%);
+  aspect-ratio: 1 / 1;
+  width: max(210%, 11rem);
+  display: block;
+  pointer-events: none;
+}
+
+.btn-layered-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  transform: scale(0);
+  display: block;
+}
+
+.btn-layered-layer-1 {
+  background-color: #ec4899; /* Brand Pink */
+}
+
+.btn-layered-layer-2 {
+  background-color: #38bdf8; /* Brand Sky Blue */
+}
+
+.btn-layered-layer-3 {
+  background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 55%, #0052ff 100%); /* Brand Purple-Blue */
+}
+
+.btn-layered:hover .btn-layered-layer {
+  transition: transform 1.25s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.3s linear;
+}
+
+.btn-layered:hover .btn-layered-layer-1 {
+  transform: scale(1);
+}
+
+.btn-layered:hover .btn-layered-layer-2 {
+  transition-delay: 0.09s;
+  transform: scale(1);
+}
+
+.btn-layered:hover .btn-layered-layer-3 {
+  transition-delay: 0.18s;
+  transform: scale(1);
+}
+
+.btn-layered-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.btn-layered-static,
+.btn-layered-hover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.btn-layered-static {
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.28s linear;
+}
+
+.btn-layered-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(75%);
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.28s linear;
+}
+
+.btn-layered:hover .btn-layered-static {
+  opacity: 0;
+  transform: translateY(-75%);
+}
+
+.btn-layered:hover .btn-layered-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
