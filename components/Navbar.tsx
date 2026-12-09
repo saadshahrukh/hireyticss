@@ -50,12 +50,12 @@ const featureColumns: { heading: string; items: MegaMenuItem[] }[] = [
     heading: "AI Intelligence",
     items: [
       {
-        title: "Recall AI Memory",
+        title: "Recall AI",
         href: "/recall",
         description:
           "Hiring intelligence that remembers context across every candidate and interview.",
-        icon: <PiBrainDuotone className="h-[22px] w-[22px] text-violet-600" />,
-        badge: "Core AI",
+        icon: <Image src="/recall-icon.svg" alt="Recall" width={22} height={22} />,
+        badge: "Newly Launched",
       },
       {
         title: "AI Recruiting Suite",

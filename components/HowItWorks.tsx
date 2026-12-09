@@ -498,8 +498,8 @@ function MockupRecallDecision() {
       <div className="rounded-2xl border border-white/80 bg-white/90 p-4 sm:p-5 shadow-sm backdrop-blur-md">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-pink-50 p-1 border border-pink-200">
-              <Image src="/recall.png" alt="Hireytics Recall Intelligence Engine Icon" width={16} height={16} />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-50 p-1 border border-pink-200">
+              <Image src="/recall-icon.svg" alt="Hireytics Recall Intelligence Engine Icon" width={26} height={26} />
             </div>
             <span className="text-xs font-bold text-slate-900">Recall Intelligence Reasoning</span>
           </div>

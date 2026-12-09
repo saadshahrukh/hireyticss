@@ -81,7 +81,7 @@ export default function RecallChatExperienceShowcase() {
             {/* Assistant Reasoning Response */}
             <div className="flex items-start gap-3">
               <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-pink-100 bg-pink-50 p-1 shadow-2xs">
-                <Image src="/recall.png" alt="Recall" width={18} height={18} className="h-full w-full object-contain" />
+                <Image src="/recall-icon.png" alt="Recall" width={18} height={18} className="h-full w-full object-contain" />
               </div>
 
               <div className="min-w-0 flex-1 space-y-3">

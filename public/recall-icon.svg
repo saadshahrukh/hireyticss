@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="20%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="75%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="g3" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="g4" x1="85%" y1="0%" x2="15%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="g5" x1="100%" y1="75%" x2="0%" y2="20%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <path d="M48.43 39.64L42.12 29.38Q39.29 24.78 41.45 19.83L47.98 4.83Q49.74 0.8 51.24 4.93L57.04 20.87Q58.82 25.76 56.36 30.34L51.42 39.56Q50 42.2 48.43 39.64Z" fill="url(#g1)" />
+  <path d="M59.37 45.31L67.18 36.13Q70.68 32.02 76.05 32.55L92.34 34.12Q96.71 34.55 93.25 37.25L79.88 47.69Q75.78 50.9 70.66 49.97L60.37 48.13Q57.42 47.59 59.37 45.31Z" fill="url(#g2)" fill-opacity="0.96" />
+  <path d="M57.36 57.46L68.5 62.05Q73.49 64.11 74.65 69.38L78.18 85.36Q79.13 89.65 75.49 87.19L61.43 77.71Q57.11 74.8 56.41 69.64L54.99 59.28Q54.58 56.31 57.36 57.46Z" fill="url(#g3)" fill-opacity="0.92" />
+  <path d="M45.18 59.3L44.26 71.31Q43.84 76.7 39.18 79.43L25.08 87.73Q21.29 89.96 22.51 85.73L27.18 69.43Q28.62 64.43 33.3 62.17L42.72 57.61Q45.42 56.31 45.18 59.3Z" fill="url(#g4)" fill-opacity="0.95" />
+  <path d="M39.66 48.29L27.95 51.12Q22.7 52.39 18.67 48.81L6.42 37.96Q3.13 35.04 7.52 34.89L24.47 34.3Q29.67 34.12 33.27 37.88L40.51 45.42Q42.58 47.59 39.66 48.29Z" fill="url(#g5)" fill-opacity="0.91" />
+</svg>

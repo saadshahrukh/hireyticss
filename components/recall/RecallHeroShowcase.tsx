@@ -32,15 +32,14 @@ export default function RecallHeroShowcase() {
         }}
       >
         {/* Floating 3D Brand Badge Overlapping the Top */}
-        <div className="relative -mt-10 sm:-mt-12 mx-auto mb-4 flex h-18 w-18 sm:h-20 sm:w-20 items-center justify-center rounded-[24px] border border-white/90 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-3 shadow-[0_16px_36px_rgba(0,0,0,0.25)] backdrop-blur-md transition-transform duration-300 hover:scale-105">
+        <div className="relative -mt-12 pt-6 sm:-mt-12 mx-auto mb-4 flex h-18 w-18 sm:h-20 sm:w-20 items-center justify-center rounded-[24px] border border-white/90 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-3 shadow-[0_16px_36px_rgba(0,0,0,0.25)] backdrop-blur-md transition-transform duration-300 hover:scale-105">
           <Image
-            src="/recall.png"
+            src="/recall-icon.png"
             alt="Recall Brain Logo"
             width={48}
             height={48}
             className="h-full w-full object-contain"
           />
-          <div className="absolute -bottom-1 right-2 h-3.5 w-3.5 rounded-full bg-emerald-400 border-2 border-white shadow-xs" />
         </div>
 
         {/* Top Profile Frosted Glassmorphism Card */}
@@ -192,8 +191,8 @@ export default function RecallHeroShowcase() {
           {/* Quick Recall Query Bottom Bar */}
           <div className="mt-4 rounded-xl border border-slate-200/90 bg-white/95 p-2 shadow-2xs">
             <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-pink-50 p-1 border border-pink-200">
-                <Image src="/recall.png" alt="Recall" width={14} height={14} />
+              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-purple-50 p-1 border border-purple-200">
+                <Image src="/recall-icon.svg" alt="Recall" width={14} height={14} />
               </div>
               <span className="flex-1 text-[11.5px] text-slate-400">
                 Ask Recall about Maya&apos;s background...

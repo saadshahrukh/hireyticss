@@ -265,7 +265,7 @@ export default function FeaturesHubPage() {
                 <div className="w-full max-w-md rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl text-white shadow-2xl">
                   <div className="flex items-center justify-between border-b border-white/15 pb-3">
                     <div className="flex items-center gap-2">
-                      <Image src="/recall.png" alt="Recall" width={24} height={24} className="object-contain" />
+                      <Image src="/recall-icon.svg" alt="Recall" width={24} height={24} className="object-contain" />
                       <span className="text-xs font-bold uppercase tracking-wider">Recall Intelligence</span>
                     </div>
                     <span className="rounded-full bg-emerald-400/20 border border-emerald-400/30 px-2 py-0.5 text-[9px] font-bold text-emerald-300">

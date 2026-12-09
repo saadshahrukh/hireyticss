@@ -9,7 +9,7 @@ export default function RecallCompanyMemoryShowcase() {
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-pink-100 bg-pink-50 p-1">
-            <Image src="/recall.png" alt="Recall" width={20} height={20} className="h-full w-full object-contain" />
+            <Image src="/recall-icon.png" alt="Recall" width={20} height={20} className="h-full w-full object-contain" />
           </div>
           <div>
             <h4 className="text-sm font-bold text-slate-900">Institutional Talent Memory</h4>

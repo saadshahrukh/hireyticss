@@ -24,11 +24,11 @@ export const tocSections = [
   { id: "ask-directly", label: "Ask directly" },
   { id: "not-chatbot", label: "Not just a chatbot" },
   { id: "connected-context", label: "Connected context" },
-  { id: "how-it-works", label: "How it works" },
+  // { id: "how-it-works", label: "How it works" },
   { id: "evidence", label: "Evidence & judgment" },
   { id: "v1-capabilities", label: "Recall v1.0" },
   { id: "limitations", label: "What v1 does not do" },
-  { id: "lifecycle", label: "Hiring lifecycle" },
+  // { id: "lifecycle", label: "Hiring lifecycle" },
   { id: "future", label: "Future direction" },
   { id: "company-memory", label: "Company memory" },
   { id: "why-built", label: "Why we built it" },
@@ -171,15 +171,15 @@ export const isolatedContextPoints = [
   "Understanding why someone was rejected",
 ];
 
-export const lifecycleSteps = [
-  "Application",
-  "Resume",
-  "Assessment",
-  "Interview",
-  "Transcript",
-  "Feedback",
-  "Decision",
-];
+// export const lifecycleSteps = [
+//   "Application",
+//   "Resume",
+//   "Assessment",
+//   "Interview",
+//   "Transcript",
+//   "Feedback",
+//   "Decision",
+// ];
 
 export const futureStages = [
   { stage: "Understand", active: true, description: "Connect and reason across hiring context" },
